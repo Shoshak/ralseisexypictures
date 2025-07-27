@@ -1,9 +1,14 @@
+import os
+
 from pyray import *
 import requests
 
 def current_ip() -> str:
     r = requests.get("https://api.ipify.org")
     return r.text
+
+def resolve_path(rel_path: str) -> str:
+    return os.path.join(os.path.dirname(__file__), rel_path)
 
 def main():
     ip = "* " + current_ip()
@@ -15,18 +20,18 @@ def main():
     set_target_fps(refresh_rate)
 
     init_audio_device()
-    music = load_sound("resources/audio.mp3")
+    music = load_sound(resolve_path("resources/audio.mp3"))
     played = False
 
-    undertale_font = load_font("resources/8bitoperator_jve.ttf")
+    undertale_font = load_font(resolve_path("resources/8bitoperator_jve.ttf"))
 
-    ralsei_image = load_image("resources/ralsei.png")
+    ralsei_image = load_image(resolve_path("resources/ralsei.png"))
     ralsei_texture = load_texture_from_image(ralsei_image)
     unload_image(ralsei_image)
 
     font_size = 110
     spacing = 0
-    lancer_image = load_image("resources/lancer.png")
+    lancer_image = load_image(resolve_path("resources/lancer.png"))
     text_size = measure_text_ex(undertale_font, ip, font_size, spacing)
     image_draw_text_ex(lancer_image, undertale_font, ip, ((screen_width - text_size.x) / 2, 727), font_size, spacing, WHITE)
     lancer_texture = load_texture_from_image(lancer_image)
@@ -36,7 +41,7 @@ def main():
 
     a_second = refresh_rate
     current_time = 0
-    while (not window_should_close()):
+    while not window_should_close():
         current_time += 1
         if current_time > a_second:
             if not played:
