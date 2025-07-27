@@ -1,0 +1,11 @@
+[project]
+name = "ralseisexypictures"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "nuitka>=2.7.12",
+    "raylib>=5.5.0.2",
+    "requests>=2.32.4",
+]
