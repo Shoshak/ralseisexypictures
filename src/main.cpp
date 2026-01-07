@@ -3,10 +3,10 @@
 #include "obfuscate.h"
 #include "raylib.h"
 
-#include "resources/audio.h"
-#include "resources/font.h"
-#include "resources/lancer.h"
-#include "resources/ralsei.h"
+#include "../resources/audio.h"
+#include "../resources/font.h"
+#include "../resources/lancer.h"
+#include "../resources/ralsei.h"
 
 static const char *IMPORTANTLINKLMAO = AY_OBFUSCATE("https://api.ipify.org");
 static const float FONTSIZE = 110.0f;

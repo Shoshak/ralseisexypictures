@@ -8,7 +8,7 @@ find_package(glfw3 CONFIG REQUIRED)
 find_package(OpenSSL CONFIG REQUIRED)
 find_package(raylib CONFIG REQUIRED)
 
-add_executable(${PROJECT_NAME} main.cpp)
+add_executable(${PROJECT_NAME} src/main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE
     raylib
     glfw
